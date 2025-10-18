@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador Credito</title>
+    <style>
+      .div-content-form {
+        width: 100%;
+      }
+
+      .h1-simula-tu-credito {
+        font-family: "Jost", Sans-serif;
+        font-size: 45px;
+        font-weight: 700;
+        line-height: 50px;
+        color: #007b45;
+      }
+
+      .p-simula-tu-credito {
+        color: #00000099;
+        font-family: "Jost", Sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+
+      .btn-simular-credit {
+        font-family: "Jost", Sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        background-color: #007b45 !important;
+        border-radius: 25px 25px 25px 25px;
+        padding: 0.75rem 10rem 0.75rem 10rem;
+        transition: all 0.5s ease 0s;
+        color: #fff;
+        border: none;
+      }
+
+      .btn-simular-credit:hover {
+        cursor: pointer;
+        transform: scale(1.1);
+      }
+
+      .title-h1-credit {
+        width: 55rem;
+        color: #111213;
+        font-family: "Jost", Sans-serif;
+        font-size: 20px !important;
+        font-weight: 600;
+        line-height: 28px;
+        text-align: center;
+      }
+
+      .div-intern-select-type {
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        margin: 1rem;
+      }
+
+      #select-type-credit {
+        outline: none;
+        color: #666;
+        padding: 0.75em;
+        height: auto;
+        border-width: 1px;
+        border-style: solid;
+        border-color: #e2e8f0;
+        border-radius: 2px;
+        background: #f9fafb;
+        box-shadow: none;
+        box-sizing: border-box;
+        transition: all 0.2s linear;
+        width: 536px;
+      }
+
+      .a-modalidades {
+        text-decoration: none;
+      }
+
+      #my_custom_field_amount:hover,
+      #my_custom_field_amount:active,
+      #my_custom_field_amount:focus {
+        outline: none;
+      }
+
+      #my_custom_field_amount {
+        height: 5rem;
+        width: 536px;
+        font-size: 60px;
+        color: #000000;
+        border: solid 0px transparent;
+        background: #f9fafb;
+        border-color: transparent;
+      }
+
+      #my_custom_field_months:hover,
+      #my_custom_field_months:active,
+      #my_custom_field_months:focus {
+        outline: none;
+      }
+
+      #my_custom_field_months {
+        height: 5rem;
+        width: 536px;
+        font-size: 60px;
+        color: #000000;
+        border: solid 0px transparent;
+        background: #f9fafb;
+        border-color: transparent;
+      }
+
+      hr {
+        border: 1px solid #009c74;
+        width: 536px;
+      }
+
+      .content-btn {
+        margin: 3rem;
+        display: grid;
+        place-content: center;
+        justify-content: center;
+      }
+
+      /*Estilos Modal*/
+
+      .div-card {
+        display: none;
+      }
+
+      .div-card.display {
+        display: block;
+      }
+
+      button#close {
+        background-color: #007b45;
+        border: 0;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 25px;
+      }
+
+      button#close:hover {
+        cursor: pointer;
+      }
+
+      .modal-container {
+        display: flex;
+        background-color: rgb(0, 0, 0, 0.3);
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        pointer-events: none;
+        opacity: 0;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100vw;
+        z-index: 1;
+      }
+
+      .show {
+        pointer-events: auto;
+        opacity: 1;
+      }
+
+      .modal {
+        background-color: #fff;
+        width: 600px;
+        max-width: 100%;
+        padding: 30px 50px;
+        border-radius: 25px;
+        box-shadow: 0 2px 2px 5px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      .modal h1 {
+        margin: 0;
+        font-family: "Jost", Sans-serif;
+        margin: 0;
+        font-size: 3.2em;
+        line-height: 1.1;
+        font-weight: 500;
+      }
+
+      .modal p {
+        opacity: 0.7;
+        font-size: 18px;
+        font-family: "Jost", Sans-serif;
+      }
+
+      .h1-ventana-modal {
+        color: #000000;
+      }
+
+      .p-ventana-modal {
+        color: #000000;
+        padding: 2rem;
+      }
+
+      .content-card {
+        display: grid;
+        place-content: center;
+        --tw-bg-opacity: 1;
+        background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+        border-radius: 0.5rem;
+      }
+
+      .div-sub-content-form {
+        text-align: start;
+        place-content: center;
+        justify-content: center;
+        display: grid;
+      }
+
+      .div-content-select-type {
+        display: grid;
+        justify-content: center;
+        place-content: center;
+        text-align: center;
+      }
+
+      .div-principal-div {
+        display: grid;
+        place-content: center;
+        --tw-bg-opacity: 1;
+        background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+        border-radius: 0.5rem;
+        width: 75rem;
+      }
+
+      /* Menos de 480px: Dispositivos móviles pequeños */
+      @media screen and (max-width: 479px) {
+        .title-h1-credit {
+          width: 300px;
+          color: #111213;
+          font-family: "Jost", Sans-serif;
+          font-size: 20px !important;
+          font-weight: 600;
+          line-height: 28px;
+          text-align: center;
+        }
+
+        #select-type-credit {
+          color: #666;
+          padding: 0.75em;
+          height: auto;
+          border-width: 1px;
+          border-style: solid;
+          border-color: #e2e8f0;
+          border-radius: 2px;
+          background: #f9fafb;
+          box-shadow: none;
+          box-sizing: border-box;
+          transition: all 0.2s linear;
+          width: 300px;
+        }
+
+        #my_custom_field_amount {
+          height: 5rem;
+          width: 300px;
+          font-size: 60px;
+          color: #000000;
+          border: solid 0px transparent;
+          background: #f9fafb;
+          border-color: transparent;
+        }
+
+        hr {
+          border: 1px solid #009c74;
+          width: 300px;
+        }
+
+        #my_custom_field_months {
+          height: 5rem;
+          width: 300px;
+          font-size: 60px;
+          color: #000000;
+          border: solid 0px transparent;
+          background: #f9fafb;
+          border-color: transparent;
+        }
+      }
+
+      /* Entre 481px y 767px: Dispositivos móviles y tablets en modo retrato */
+      @media screen and (min-width: 481px) and (max-width: 767px) {
+        .title-h1-credit {
+          width: 300px;
+          color: #111213;
+          font-family: "Jost", Sans-serif;
+          font-size: 20px !important;
+          font-weight: 600;
+          line-height: 28px;
+          text-align: center;
+        }
+
+        .title-h1-credit {
+          width: 300px;
+          color: #111213;
+          font-family: "Jost", Sans-serif;
+          font-size: 20px !important;
+          font-weight: 600;
+          line-height: 28px;
+          text-align: center;
+        }
+
+        #select-type-credit {
+          color: #666;
+          padding: 0.75em;
+          height: auto;
+          border-width: 1px;
+          border-style: solid;
+          border-color: #e2e8f0;
+          border-radius: 2px;
+          background: #f9fafb;
+          box-shadow: none;
+          box-sizing: border-box;
+          transition: all 0.2s linear;
+          width: 300px;
+        }
+
+        #my_custom_field_amount {
+          height: 5rem;
+          width: 300px;
+          font-size: 60px;
+          color: #000000;
+          border: solid 0px transparent;
+          background: #f9fafb;
+          border-color: transparent;
+        }
+
+        hr {
+          border: 1px solid #009c74;
+          width: 390px;
+        }
+
+        #my_custom_field_months {
+          height: 5rem;
+          width: 300px;
+          font-size: 60px;
+          color: #000000;
+          border: solid 0px transparent;
+          background: #f9fafb;
+          border-color: transparent;
+        }
+      }
+
+      /* Entre 768px y 1023px: Tablets y dispositivos móviles en modo apaisado */
+      @media screen and (min-width: 768px) and (max-width: 1023px) {
+      }
+
+      /* Entre 1024px y 1279px: Pantallas de escritorio pequeñas y tablets en modo apaisado */
+      @media screen and (min-width: 1024px) and (max-width: 1279px) {
+      }
+
+      /* 1280px y más: Pantallas de escritorio y laptops */
+      @media screen and (min-width: 1280px) {
+      }
+    </style>
+  </head>
+  <body>
+    <div class="div-content-form">
+      <div class="content-popUp"></div>
+      <form id="myForm" method="post">
+        <div class="div-sub-content-form">
+          <h1 class="title-h1-credit">
+            ¿Qué modalidad de crédito va a solicitar?
+          </h1>
+        </div>
+
+        <div class="div-content-select-type">
+          <div class="div-intern-select-type">
+            <select id="select-type-credit">
+              <option>Seleccione...</option>
+            </select>
+          </div>
+        </div>
+
+        <br />
+
+        <div class="div-intern-select-type">
+          <h1 class="title-h1-credit">¿Cuanto dinero quiere solicitar?</h1>
+        </div>
+
+        <div class="div-content-select-type">
+          <input
+            type="text"
+            name="my_custom_field_amount"
+            id="my_custom_field_amount"
+            placeholder="$0"
+            autocomplete="off"
+          />
+          <hr />
+          <label style="text-align: start"
+            >Monto Minimo: 1.000.000 - Monto Maximo:
+            <label id="amountMaxLabel" id="amountMaxLabel">
+              200.000.000
+            </label></label
+          >
+        </div>
+
+        <br />
+        <br />
+
+        <div class="div-content-select-type">
+          <h1 class="title-h1-credit">¿A cuántos meses?</h1>
+        </div>
+
+        <div class="div-content-select-type">
+          <input
+            type="text"
+            name="my_custom_field_months"
+            id="my_custom_field_months"
+            placeholder="0"
+            autocomplete="off"
+          />
+          <hr />
+          <label style="text-align: start"
+            >Desde 1 hasta
+            <label id="monthsMaxLabel" name="monthsMaxLabel">
+              60 meses</label
+            ></label
+          >
+        </div>
+
+        <div class="content-btn">
+          <div>
+            <button
+              type="submit"
+              class="btn-simular-credit"
+              id="btn-simular-credit"
+              name="btn-simular-credit"
+            >
+              Simular
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/he/1.2.0/he.min.js"
+      integrity="sha512-PEsccDx9jqX6Dh4wZDCnWMaIO3gAaU0j46W//sSqQhUQxky6/eHZyeB3NrXD2xsyugAKd4KPiDANkcuoEa2JuA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        //Variable de la data
+        var totalData = [];
+
+        // Obtenemos la referencia a los componentes
+        const inputTypeCredit = document.getElementById("select-type-credit");
+        const inputAmount = document.getElementById("my_custom_field_amount");
+        const inputMoths = document.getElementById("my_custom_field_months");
+        const amountMaxLabel = document.getElementById("amountMaxLabel");
+        const monthsMaxLabel = document.getElementById("monthsMaxLabel");
+        const handleSimulatorBtn =
+          document.getElementById("btn-simular-credit");
+
+        if (
+          inputTypeCredit &&
+          inputAmount &&
+          inputMoths &&
+          amountMaxLabel &&
+          monthsMaxLabel &&
+          handleSimulatorBtn
+        ) {
+          //Otras variables
+          var rateMouth = "";
+          var rateYear = "";
+          var monthlyPayment = "";
+          var dues = "";
+
+          const PopUp = (value) => {
+            const html = `
+            <div class="modal-container" id="modal_container">
+              <div class="modal">
+                <h1 class="h1-ventana-modal">Advertencia</h1>
+                </br>
+                <p class="p-ventana-modal">
+                  ${value}
+                </p>
+                <button id="close">Aceptar</button>
+              </div>
+            </div>
+            `;
+            return html;
+          };
+
+          //Traer los datos del API
+          fetch(
+            "https://api-node-js-feinco-latest.vercel.app/wpxfeinco/types_credit/"
+          )
+            .then((response) => response.json())
+            .then((data) => {
+              var bytess = CryptoJS.AES.decrypt(
+                data,
+                "X4mg=7xuQtr?HsK0mfZ1PvDoXemduEBMVTfI3FddvjuyK9iDBPnydVomZc5oe!VAAMvY!MwQn4jXoI5Qdmx4P7H6PKoaWXBbjgxrKA!gh!260kNlF!4enly5UPhn/QXT"
+              );
+              var decryptedData = JSON.parse(
+                bytess.toString(CryptoJS.enc.Utf8)
+              );
+              dataTotal = decryptedData;
+              uploadData(dataTotal);
+            })
+            .catch((error) => {
+              console.log("Error : " + error);
+            });
+
+          function uploadData(data) {
+            data.forEach((item) => {
+              const option = document.createElement("option");
+              option.value = item.type_credit;
+              option.text = item.type_credit;
+              inputTypeCredit.appendChild(option);
+            });
+
+            // Agregamos el evento change a todas las opciones del select
+            inputTypeCredit.addEventListener("change", function (event) {
+              handleTypeCreditChange(event, data);
+            });
+
+            //Agregar evento a boton de simular
+            handleSimulatorBtn.addEventListener("click", function (event) {
+              handleSimulator(event, data);
+            });
+          }
+
+          const createObject = (data, type) => {
+            const obj = data.filter((item) => item.type_credit === type);
+            return obj[0];
+          };
+
+          // Función para calcular un valor en pesos colombianos dado un número de SMMLV
+          function calculateSMMLV(smmlv) {
+            // Salario mínimo actual en pesos colombianos
+            const salarioMinimo = 1160000;
+
+            // Convertimos el número de SMMLV a un valor numérico
+            const smmlvNumerico = parseFloat(smmlv);
+
+            // Validamos que el número de SMMLV sea un valor numérico válido
+            if (isNaN(smmlvNumerico) || smmlvNumerico <= 0) {
+              amountMaxLabel.innerHTML = "No definido";
+              return;
+            }
+
+            // Calculamos el valor en pesos colombianos
+            const valorEnPesos = salarioMinimo * smmlvNumerico;
+
+            // Formateamos el valor en pesos colombianos con puntos para separar las decenas, centenas y miles
+            const valorFormateado = valorEnPesos.toLocaleString("es-CO");
+
+            // setAmountMaxLabel(valorFormateado);
+            amountMaxLabel.innerHTML = valorFormateado;
+          }
+
+          const uptadedRates = (obj) => {
+            const split = obj.rate.split("/");
+            rateMouth = split[0];
+            rateYear = split[1];
+          };
+
+          const handleTypeCreditChange = (event, data) => {
+            let typeSelect = event.target.value;
+
+            if (typeSelect === "Seleccione...") {
+              return;
+            }
+
+            const object = createObject(data, typeSelect);
+            monthsMaxLabel.innerHTML = object.term;
+            calculateSMMLV(object.max_amount);
+            uptadedRates(object);
+          };
+
+          function showModal(value) {
+            const render = PopUp(value);
+            const contentHtml = document.querySelector(".content-popUp");
+            if (render) {
+              contentHtml.innerHTML = render;
+              const modal_container =
+                document.getElementById("modal_container");
+              modal_container.classList.add("show");
+
+              const close = document.querySelector("#close");
+              close.addEventListener("click", () => {
+                modal_container.classList.remove("show");
+              });
+            }
+          }
+
+          function convertInt(data) {
+            if (data === "" || data === "$0" || data == 0) {
+              return 0;
+            }
+
+            //Convertir int el valor de solicitud
+            const amountString = data;
+            const amountWithoutDots = amountString.replace(/\./g, ""); // Remueve los puntos
+            const amountInteger = parseInt(amountWithoutDots, 10);
+
+            return amountInteger;
+          }
+
+          //Calcular el crédito
+          function calculateCredit(rateMount, rateYear, months, amount) {
+            //Validacion Tasa
+
+            const interest = rateMount / 100;
+            const base = interest + 1;
+            const power = Math.pow(base, months);
+            const numberer = power * interest;
+            const denominator = power - 1;
+            const factor = numberer / denominator;
+
+            const paymentValue = amount * factor;
+
+            const formattePaymentValue = paymentValue.toLocaleString("es-CO", {
+              minimumFractionDigits: 3,
+              maximumFractionDigits: 3,
+            });
+
+            const due = paymentValue * months;
+            const duesLenght = months;
+
+            const formattedDues = due.toLocaleString("es-CO", {
+              minimumFractionDigits: 3,
+              maximumFractionDigits: 3,
+            });
+
+            const valuesArray = [
+              formattePaymentValue,
+              formattedDues,
+              duesLenght,
+            ];
+
+            return valuesArray;
+          }
+
+          function validateMaxFields(inputData) {
+            //Validar que no sobre pase los campos
+            let amountMaxLabelInt = convertInt(amountMaxLabel.innerHTML);
+            let monthsMaxLabelInt = convertInt(monthsMaxLabel.innerHTML);
+            let inputAmountInt = convertInt(inputData.amount);
+            let inputMonthsInt = convertInt(inputData.months);
+            let amountMin = 1000000;
+
+            if (inputAmountInt < amountMin) {
+              showModal(
+                "Debe de ingresar un monto mayor a el minimo estipulado"
+              );
+              return false;
+            } else if (inputAmountInt > amountMaxLabelInt) {
+              showModal(
+                "Debe de ingresar un monto menor a el máximo estipulado"
+              );
+              return false;
+            } else if (inputMonthsInt > monthsMaxLabelInt) {
+              showModal(
+                "Debe de ingresar una cantidad de meses menor a el máximo estipulado"
+              );
+              return false;
+            } else if (inputAmountInt == 0 && inputMonthsInt == 0) {
+              showModal("Debe de ingresar un monto y una cantidad de meses");
+              return false;
+            } else if (inputAmountInt == 0) {
+              showModal("Debe de ingresar un monto");
+              return false;
+            } else if (inputMonthsInt == 0) {
+              showModal("Debe de ingresar una cantidad de meses");
+              return false;
+            } else {
+              return true;
+            }
+          }
+
+          function sendDataToWordPress(data) {
+            //Datos códificados
+            const encodeAmount = data.amount;
+            const encodeMonths = data.months;
+            const encodeTypeCredit = data.typeCredit;
+            const encodeRateMouth = data.rateMouth;
+            const encodeRateYear = data.rateYear;
+            const encodeDuesLenght = data.duesLenght;
+            const encodeDuesAmount = data.dues;
+
+            // Construir la URL con los parámetros de los datos
+            const url = `https://feinco.com.co/simula-tu-credito-resultado/?amount=${encodeAmount}&months=${encodeMonths}&typeCredit=${encodeTypeCredit}&rateMouth=${encodeRateMouth}&rateYear=${encodeRateYear}&duesLenght=${encodeDuesLenght}&duesAmount=${encodeDuesAmount}`;
+            const encodeURL = encodeURI(url);
+            window.location.href = encodeURL;
+          }
+
+          const handleAmountChange = (data) => {
+            let amount = data;
+            if (amount.includes("$")) {
+              amount = amount.replace("$", "");
+            }
+            return amount;
+          };
+
+          const handleSimulator = (event, data) => {
+            event.preventDefault();
+
+            if (
+              inputTypeCredit.value === undefined ||
+              inputTypeCredit.value === "Seleccione..."
+            ) {
+              showModal("Debe seleccionar un tipo de crédito");
+              return;
+            }
+
+            //Validar monto sin simbolo
+            let amountLast = inputAmount.value;
+            let amountNew = handleAmountChange(amountLast);
+
+            // Crea un objeto con los valores de los inputs
+            const inputData = {
+              amount: amountNew,
+              months: inputMoths.value,
+              typeCredit: inputTypeCredit.value,
+              rateMouth: rateMouth,
+              rateYear: rateYear,
+              credit: "",
+              dues: "",
+              duesLenght: 0,
+            };
+
+            const valueConvert = convertInt(inputData.amount);
+
+            const values = calculateCredit(
+              parseFloat(inputData.rateMouth),
+              parseFloat(inputData.rateYear),
+              parseInt(inputData.months),
+              valueConvert
+            );
+
+            if (!values) {
+              validateMaxFields(inputData);
+              return;
+            }
+
+            inputData.dues = values[0];
+            inputData.credit = values[1];
+            inputData.duesLenght = values[2];
+
+            //Validar que no sobrepase los campos del tipo de crédito
+            const result = validateMaxFields(inputData);
+
+            if (!result) return;
+
+            //Formatear monto crédtio
+            let amountFormated = inputData.amount;
+            let newAmountFormated = convertInt(amountFormated).toLocaleString(
+              "es-CO",
+              {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              }
+            );
+
+            inputData.amount = newAmountFormated;
+
+            sendDataToWordPress(inputData);
+          };
+        }
+      });
+    </script>
+  </body>
+</html>

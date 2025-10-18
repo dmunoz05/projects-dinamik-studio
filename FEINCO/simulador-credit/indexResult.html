@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .btn-type-credit-result {
+        background-color: #00c771 !important;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        padding: 0.6em 1.2em;
+        font-size: 1em;
+        font-weight: 500;
+        font-family: inherit;
+        background-color: #1a1a1a;
+        cursor: pointer;
+        transition: border-color 0.25s;
+      }
+
+      .btn-type-credit-result:hover,
+      .btn-type-credit-result:active,
+      .btn-type-credit-result:focus {
+        border: 1px solid transparent;
+        background-color: #00c771;
+        cursor: auto;
+      }
+
+      .div-content-select-type {
+        display: grid;
+        justify-content: center;
+        place-content: center;
+        text-align: center;
+      }
+
+      .div-content-form-internt-two {
+        display: grid;
+        justify-content: center;
+        place-content: center;
+        text-align: center;
+      }
+
+      .div-content-form-internt {
+        display: grid;
+        justify-content: center;
+        place-content: center;
+        text-align: start;
+      }
+
+      .title-h1 {
+        font-weight: 400;
+        width: 75rem;
+      }
+
+      .title-h1-credit-two {
+        width: 55rem;
+        color: #111213;
+        font-family: "Jost", Sans-serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 28px;
+        text-align: center;
+      }
+
+      .span-text {
+        display: flex;
+        flex-direction: row;
+        flex-direction: row;
+        width: 35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="div-content-form">
+      <div class="div-content-form">
+        <div class="div-content-form-internt">
+          <h1 class="title-h1-credit">
+            Te ofrecemos estas opción según los datos suministrados.
+          </h1>
+        </div>
+
+        <div class="div-content-form-internt">
+          <button class="btn-type-credit-result">{inputData.typeCredit}</button>
+        </div>
+
+        <br />
+
+        <div class="div-content-form-internt">
+          <h1 class="title-h1-credit-two">Te prestamos:</h1>
+        </div>
+
+        <div class="div-content-form-internt-two">
+          <input
+            type="text"
+            name="my_custom_field"
+            id="myCustomField"
+            defaultValue="{inputData.credit}"
+          />
+        </div>
+
+        <br />
+        <br />
+
+        <div class="div-content-form-internt">
+          <h1 class="title-h1-credit-two">
+            Pagarás cuotas mensuales por un valor aproximado de:
+          </h1>
+        </div>
+
+        <div class="div-content-form-internt">
+          <input
+            type="text"
+            name="my_custom_field"
+            id="myCustomField"
+            defaultValue="{inputData.dues[0].valor}"
+          />
+        </div>
+
+        <br />
+        <br />
+
+        <div class="div-content-form-internt">
+          <h1 class="title-h1-credit-two">Tasa*</h1>
+        </div>
+
+        <div class="div-content-form-internt-two">
+          <span class="span-text">
+            <h1 class="title-h1-credit-two">Tasa de interés mes vencido</h1>
+            <h1 class="title-h1-credit-two">{inputData.rateMouth} % M.V</h1>
+          </span>
+          <span class="span-text">
+            <h1 class="title-h1-credit-two">Tasa de interés efectivo anual</h1>
+            <h1 class="title-h1-credit-two">{inputData.rateYear} % E.A</h1>
+          </span>
+        </div>
+
+        <div class="m-4 p-4">
+          <div>
+            <button type="submit" class="btn-simular-credit">
+              SOLICITAR CRÉDITO
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Obtenemos los parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Obtenemos los valores de los parámetros que enviaste desde la página anterior
+        const amount = urlParams.get("amount");
+        const months = urlParams.get("months");
+        const typeCredit = urlParams.get("typeCredit");
+        const rateMouth = urlParams.get("rateMouth");
+        const rateYear = urlParams.get("rateYear");
+        const credit = urlParams.get("credit");
+        const duesLenght = urlParams.get("duesLenght");
+        const duesAmount = urlParams.get("duesAmount");
+
+        const amountProved = document.getElementById("amount-aproved");
+        const amounMonths = document.getElementById("amount-months");
+        const amounMonthsCredit = document.getElementById(
+          "amount-months-credit"
+        );
+        const interestRateMonths = document.getElementById(
+          "interest-rate-mounth"
+        );
+        const interestRateYear = document.getElementById("interest-rate-year");
+        const btnTypeCredit = document.getElementById("btn-type-credito");
+
+        if (
+          amountProved &&
+          amounMonths &&
+          amounMonthsCredit &&
+          interestRateMonths &&
+          interestRateYear &&
+          btnTypeCredit
+        ) {
+          amountProved.innerHTML = `<div class=\"elementor-widget-container\"><h2 class=\"elementor-heading-title elementor-size-default\">$${amount}</h2></div>`;
+          amounMonths.innerHTML = `<div class=\"elementor-widget-container\"><h2 class=\"elementor-heading-title elementor-size-default\">Pagarás ${duesLenght} cuotas mensuales por un valor aproximado de:</h2></div>`;
+          amounMonthsCredit.innerHTML = `<div class=\"elementor-widget-container\"><h2 class=\"elementor-heading-title elementor-size-default\">$${duesAmount}</h2></div>`
+          interestRateMonths.innerHTML = `<div class=\"elementor-widget-container\"><h2 class=\"elementor-heading-title elementor-size-default\">${rateMouth}%</h2></div>`
+          interestRateYear.innerHTML = `<div class=\"elementor-widget-container\"><h2 class=\"elementor-heading-title elementor-size-default\">${rateYear}%</h2>\t\t</div>`
+          btnTypeCredit.innerHTML = `<span class=\"elementor-button-content-wrapper\"><span class=\"elementor-button-text\">Crédito ${typeCredit}</span></span>`
+        }
+      });
+    </script>
+  </body>
+</html>

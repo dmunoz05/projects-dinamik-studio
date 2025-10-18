@@ -1,0 +1,22 @@
+{
+  "name": "tu-usuario/tu-plugin",
+  "description": "Descripción de tu plugin",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Tu Nombre",
+      "email": "tu@email.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.0.0",
+    "phpoffice/phpspreadsheet": "^1.23",
+    "phpmailer/phpmailer": "^6.9.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "TuUsuario\\TuPlugin\\": "src/"
+    }
+  }
+}

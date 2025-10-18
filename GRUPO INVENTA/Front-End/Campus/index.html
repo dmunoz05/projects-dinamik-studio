@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iframe Fullscreen</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+      }
+      iframe {
+        width: 100vw;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: none;
+        z-index: 10;
+      }
+
+      .wrapper {
+        width: 200px;
+        height: 60px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .circle {
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        border-radius: 50%;
+        background-color: #fff;
+        left: 15%;
+        transform-origin: 50%;
+        animation: circle7124 0.5s alternate infinite ease;
+      }
+
+      @keyframes circle7124 {
+        0% {
+          top: 60px;
+          height: 5px;
+          border-radius: 50px 50px 25px 25px;
+          transform: scaleX(1.7);
+        }
+
+        40% {
+          height: 20px;
+          border-radius: 50%;
+          transform: scaleX(1);
+        }
+
+        100% {
+          top: 0%;
+        }
+      }
+
+      .circle:nth-child(2) {
+        left: 45%;
+        animation-delay: 0.2s;
+      }
+
+      .circle:nth-child(3) {
+        left: auto;
+        right: 15%;
+        animation-delay: 0.3s;
+      }
+
+      .shadow {
+        width: 20px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 0.9);
+        position: absolute;
+        top: 62px;
+        transform-origin: 50%;
+        z-index: -1;
+        left: 15%;
+        filter: blur(1px);
+        animation: shadow046 0.5s alternate infinite ease;
+      }
+
+      @keyframes shadow046 {
+        0% {
+          transform: scaleX(1.5);
+        }
+
+        40% {
+          transform: scaleX(1);
+          opacity: 0.7;
+        }
+
+        100% {
+          transform: scaleX(0.2);
+          opacity: 0.4;
+        }
+      }
+
+      .shadow:nth-child(4) {
+        left: 45%;
+        animation-delay: 0.2s;
+      }
+
+      .shadow:nth-child(5) {
+        left: auto;
+        right: 15%;
+        animation-delay: 0.3s;
+      }
+
+      #loader {
+        display: none;
+        place-content: center;
+        position: fixed;
+        z-index: 10;
+        opacity: 0.9;
+        background-color: gray;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        var urlApiPhp =
+          window.location.origin + "/wp-json/custom-api/v1/api-json/v1";
+        var iframe = document.getElementById("iframeKCP");
+        var loader = document.getElementById("loader");
+
+        function showLoader() {
+          loader.style.display = "grid";
+        }
+
+        function hiddenLoader() {
+          loader.style.display = "none";
+        }
+
+        async function getToken() {
+          try {
+            let token = localStorage.getItem("1HZtGuiX9Fz8DZo4");
+            if (!token) {
+              console.log("No hay token guardado.");
+              window.location.href = "https://campuskcp.com";
+              return;
+            }
+            let decoded = jwt_decode(token);
+            console.log(
+              "Usuario: " +
+                decoded.usuario +
+                "\nExpiración: " +
+                new Date(decoded.exp * 1000)
+            );
+            let link = JSON.parse(decoded?.data[0].links);
+            const currentTime = Date.now() / 1000;
+            if (decoded.exp < currentTime) {
+              console.log("Token expirado");
+              window.location.href = link.link_three;
+            } else {
+              if (link && link.link_one) {
+                // iframe.src = link.link_one;
+                // iframe.style.display = "block";
+                hiddenLoader();
+              } else {
+                console.log("No se encontró una URL válida en el token.");
+              }
+            }
+          } catch (error) {
+            console.error("Error:", error);
+          }
+        }
+        showLoader();
+        getToken();
+      });
+    </script>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="wrapper">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="shadow"></div>
+        <div class="shadow"></div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+    <iframe
+      hidden
+      id="iframeKCP"
+      src=""
+      sandbox="allow-scripts allow-same-origin allow-popups"
+      referrerpolicy="no-referrer"
+      loading="lazy"
+      allowfullscreen
+    >
+    </iframe>
+  </body>
+</html>
